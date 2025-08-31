@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Anniversary 1 year</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap');
+
+body {
+    font-family: 'Sarabun', sans-serif;
+    text-align: center;
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    background: radial-gradient(circle, #cdd9ff, #d9ffeb, #fff8d9, #ffd9d9, #fbd9ff);
+    color: #5d3a00;
+}
+
+.container {
+    max-width: 800px;
+    width: 100%;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 2.5em;
+    color: #ff69b4;
+    text-shadow: 2px 2px #ffe6f0;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.date {
+    font-size: 1.5em;
+    margin-bottom: 30px;
+    color: #ff85c1;
+    font-weight: 600;
+}
+
+button {
+    background-color: #ffb3ba;
+    border: none;
+    padding: 12px 25px;
+    font-size: 1.1em;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+    color: rgb(255, 255, 255);
+    font-weight: 600;
+    margin: 10px 5px;
+}
+
+button:hover {
+    background-color: #f994c0;
+}
+
+/* Memory Carousel */
+.memory-popup {
+    display: none;
+    margin-top: 20px;
+    background-color: rgba(255, 240, 245, 0.95);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0px 8px 16px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.carousel {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    max-width: 500px;
+    margin: 20px auto;
+    border-radius: 15px;
+}
+
+.carousel-inner {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+
+.memory-slide {
+    min-width: 100%;
+    box-sizing: border-box;
+}
+
+.memory-slide img {
+    width: 100%;
+    border-radius: 15px;
+}
+
+.caption {
+    font-weight: 600;
+    margin-top: 10px;
+    color: #5d3a00;
+}
+
+.prev, .next {
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(255,255,255,0.7);
+    border: none;
+    font-size: 2em;
+    padding: 5px 10px;
+    border-radius: 50%;
+    color: #ff69b4;
+}
+
+.prev { left: 10px; }
+.next { right: 10px; }
+
+/* Hidden Letter */
+.hidden-letter {
+    display: none;
+    margin-top: 30px;
+    background-color: rgba(255, 240, 245, 0.95);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0px 8px 16px rgba(0,0,0,0.1);
+    font-size: 1.1em;
+    line-height: 1.6;
+    text-align: left;
+}
+
+/* Responsive */
+@media(max-width:768px){
+    h1 { font-size: 2em; }
+    .date { font-size: 1.3em; }
+    button { font-size: 1em; padding: 10px 20px; }
+    .hidden-letter { padding: 20px; font-size: 1em; }
+}
+
+@media(max-width:480px){
+    h1 { font-size: 1.8em; }
+    .date { font-size: 1.1em; }
+    button { font-size: 0.9em; padding: 8px 15px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>สุขสันต์วันครบรอบ 1 ปีนะไอเด้กกก🐶💖</h1>
+    <div class="date">🎀 1 Sep 2025 🎀</div>
+
+    <button onclick="showSection('memoryPopup')">📸 Our memories 📸</button>
+    <button onclick="showSection('hiddenLetter')">💌 Super secret letter 💌</button>
+ <!-- Memory Carousel -->
+    <div id="memoryPopup" class="memory-popup">
+        <div class="carousel">
+            <div class="carousel-inner" id="carouselInner">
+                <div class="memory-slide">
+                    <img src="ซื้อขนมด้วยกัน.jpg" alt="17 Jul  2024">
+                    <div class="date-caption"> 17 Jul 2024</div>
+                    <div class="caption">ไปซื้อขนมกับมี่ครั้งแรกกก(ปะวะ)🥯</div>
+                </div>    
+                <div class="memory-slide">
+                    <img src="ลิปมัน.jpg" alt="13 Aug 2024">
+                    <div class="date-caption">13 Aug 2024</div>
+                    <div class="caption">อ้วนซื้อลิปมันมาให้เพราะเราบ่นว่าปากแห้ง แถมทำกระเป๋าลิปมันหาย💔 ขอโทษที่ทำของเธอหายนะ😭</div>   
+                </div>
+                <div class="memory-slide">
+                    <img src="วิทย์มอห้า.jpg" alt="16 Aug 2024">
+                    <div class="date-caption">16 Aug 2024</div>
+                    <div class="caption">งานวิทย์ครั้งแรกที่มีเธอ   ิ ิ 👀</div>
+                </div>
+                <div class="memory-slide">
+                    <img src="ทัศนศึกษา.jpg" alt="1 Sep 2024">
+                    <div class="date-caption">1 Sep 2024</div>
+                    <div class="caption">ทัศนศึกษา(เดททึ)กับหมามี่🐶 เราชอบรูปนี้มาก อยากให้อ้วนยิ้มเย้อเย้ออออ✨</div>
+                </div>
+                <div class="memory-slide">
+                    <img src="หมาเล่นแมว.jpg" alt="1 Sep 2024">
+                    <div class="date-caption">1 Sep 2024</div>
+                    <div class="caption">ชอบรูปนี้ด้วย อ้วนน่ารักมากกกก😻 (คนแพ้ขนแมวที่ชอบเล่นแมว😾)</div>
+                </div>
+                <div class="memory-slide">
+                    <img src="แฟน.jpg" alt="1 Sep 2024">
+                    <div class="date-caption">1 Sep 2024</div>
+                    <div class="caption">อ้วนขอเราเป็นแฟนที่วัดตะโก🌟</div>
+                </div>
+                <div class="memory-slide">
+                    <img src="ลูกหมาตกน้ำ.jpg" alt="11 Sep 2024">
+                    <div class="date-caption">11 Sep 2024</div>
+                    <div class="caption">น่ารักละยังจะมาหล่ออีก ไอ้ลูกหมาตกน้ำ 🌧️</div>
+                </div>
+                <div class="memory-slide">
+                    <img src="ทัดหู.jpg" alt="12 Sep 2024">
+                    <div class="date-caption">12 Sep 2024</div>
+                    <div class="caption">หวานมาก น่ารักสุดๆ🥰</div>
+                </div>
+                <div class="memory-slide">
+                    <img src="ติดรถ.jpg" alt="18 Sep 2024">
+                    <div class="date-caption">18 Sep 2024</div>
+                    <div class="caption">มีหนุ่มรด.ขอติดรถมาด้วย👽</div>
+                </div>
+                <div class="memory-slide">
+                    <img src="แว่น.jpg" alt="25 Sep 2024">
+                    <div class="date-caption">25 Sep 2024</div>
+                    <div class="caption">หนุ่มแว่นป้ะคะ🤓 แต่อันนี้ขี้ขโมยน้าาา</div>
+                </div>
+                <div class="memory-slide">
+                    <img src="น่ารักง่ะ.jpg" alt="25 Sep 2024">
+                    <div class="date-caption">25 Sep 2024</div>
+                    <div class="caption">ชอบรูปนี้ เราน่ารัก🥰</div>
+                </div>
+                <div class="memory-slide">
+                    <img src="จ้องหน้า.jpg" alt="2 Oct 2024">
+                    <div class="date-caption">2 Oct 2024</div>
+                    <div class="caption">อีสข้าวกับหนุ่มรด.🍚</div>
+                </div>
+                <div class="memory-slide">
+                    <img src="คอล1.jpg" alt="24 Oct 2024">
+                    <div class="date-caption">24 Oct 2024</div>
+                    <div class="caption">คอลกับอ้วรรรรร😍 ยิ้มอ้วนน่ารักมากจริงๆนะ😭🫶🏻</div>
+                </div>
+                <div class="memory-slide">
+                    <img src="คอล2.jpg" alt="24 Oct 2024">
+                    <div class="date-caption">24 Oct 2024</div>
+                    <div class="caption">โดเรม่อนที่อยากมีในคอลเลกชันที่สุด🩷</div>
+                </div>
+                <div class="memory-slide">
+                    <img src="แซลม่อน.jpg" alt="1 Nov 2024">
+                    <div class="date-caption">1 Nov 2024</div>
+                    <div class="caption">อีสปลาส้มกับอ้วนครั้งแรก🥢</div>
+                </div>
+                <div class="memory-slide">
+                    <img src="ฮิโรโน๊ะเห็ด.jpg" alt="15 Nov 2024">
+                    <div class="date-caption">15 Nov 2024</div>
+                    <div class="caption">ฮิโรโน๊ะตัวแรก🤍</div>
+                </div>
+                <div class="memory-slide">
+                    <img src="กระทง.jpg" alt="15 Nov 2024">
+                    <div class="date-caption">15 Nov 2024</div>
+                    <div class="caption">น้องมี่พาลอยกระทงออนไลน์🪷</div>
+                </div>
+                <div class="memory-slide">
+                    <img src="หน้าอำเภอ.jpg" alt="1 Jan 2025">
+                    <div class="date-caption">1 Jan 2025</div>
+                    <div class="caption">กินไปด้วย ออกกำลังกายไปด้วย😹</div>
+                </div>
+                <div class="memory-slide">
+                    <img src="สุดจัด.jpg" alt="23 Jan 2025">
+                    <div class="date-caption">23 Jan 2025</div>
+                    <div class="caption">มุมที่ใช่ ใครก็ชอบ555555🤭</div>
+                </div>
+                <div class="memory-slide">
+                    <img src="วาเลนไทน์.jpg" alt="14 Feb 2025">
+                    <div class="date-caption">14 Feb 2025</div>
+                    <div class="caption">แฮปปี้วาเลนไทน์~💐</div>
+                </div>
+                <div class="memory-slide">
+                    <img src="เฝ้า.jpg" alt="20 Feb 2025">
+                    <div class="date-caption">20 Feb 2025</div>
+                    <div class="caption">So cuteeeeeee💖</div>
+                </div>
+                <div class="memory-slide">
+                    <img src="บิงซู.jpg" alt="6 Mar 2025">
+                    <div class="date-caption">6 Mar 2025</div>
+                    <div class="caption">หม่ำหม่ำบิงซู~🍧</div>
+                </div>
+                <div class="memory-slide">
+                    <img src="รองเท้า.jpg" alt="7 Mar 2025">
+                    <div class="date-caption">7 Mar 2025</div>
+                    <div class="caption">แกะกุ้งเสร็จมาผูกเชือกรองเท้าต่อออ👟</div>
+                </div>
+                <div class="memory-slide">
+                    <img src="ฝึกงาน.jpg" alt="13 Mar 2025">
+                    <div class="date-caption">13 Mar 2025</div>
+                    <div class="caption">มาหากันแต่มานั่งเล่นเกม😾</div>
+                </div>
+                <div class="memory-slide">
+                    <img src="คอล3.jpg" alt="29 Mar 2025">
+                    <div class="date-caption">29 Mar 2025</div>
+                    <div class="caption">หมาเด้กติดชินจัง🐶💝</div>
+                </div>
+                <div class="memory-slide">
+                    <img src="อาหารญี่ปุ่น.jpg" alt="25 Apr 2025">
+                    <div class="date-caption">25 Apr 2025</div>
+                    <div class="caption">หม่ำอาหารญี่ปุ่งกับมีมี่🍽️</div>
+                </div>
+                <div class="memory-slide">
+                    <img src="ฮิโรโน๊ะไดโน.jpg" alt="14 Jun 2025">
+                    <div class="date-caption">14 Jun 2025</div>
+                    <div class="caption">ฮิโรโน๊ะตัวที่สองงง🩵</div>
+                </div>
+                <div class="memory-slide">
+                    <img src="หล่อ.jpg" alt="16 Jul 2025">
+                    <div class="date-caption">16 Jul 2025</div>
+                    <div class="caption">สุดหล่ออออ🤩</div>
+                </div>
+                <div class="memory-slide">
+                    <img src="ฟัน.jpg" alt="23 Jul 2025">
+                    <div class="date-caption">23 Jul 2025</div>
+                    <div class="caption">อ้วนมานั่ง(เล่นเกม)เป็นเพื่อน😇</div>
+                </div>
+                <div class="memory-slide">
+                    <img src="ล้อตโซ่.jpg" alt="4 Aug 2025">
+                    <div class="date-caption">4 Aug 2025</div>
+                    <div class="caption">ของขวัญครบรอบล่วงหน้าแบบน๊านนาน🫠❤️</div>
+                </div>
+                <div class="memory-slide">
+                    <img src="เด่ก.jpg" alt="8 Aug 2025">
+                    <div class="date-caption">8 Aug 2025</div>
+                    <div class="caption">เด็กน้อยยยยยย🤪</div>
+                </div>
+                 <div class="memory-slide">
+                    <img src="วิทย์มอหก.jpg" alt="22 Aug 2025">
+                    <div class="date-caption">22 Aug 2025</div>
+                    <div class="caption">อ้วนน่ารักอีกแระะะ🤭</div>
+                </div>
+                <div class="memory-slide">
+                    <img src="ดอกไม้.jpg" alt="22 Aug 2025">
+                    <div class="date-caption">22 Aug 2025</div>
+                    <div class="caption">นี่ย์ ให้ดอกไม้ 1 ช่อ💐🌟 แต่เป็นดอกไม้ไหว้ศพนะ555555</div>
+                </div>
+                 <div class="memory-slide">
+                    <img src="ใส่ชุด.jpg" alt="23 Aug 2025">
+                    <div class="date-caption">23 Aug 2025</div>
+                    <div class="caption">ชอบๆๆ อยากให้ใส่เต็มอะ น่าจะน่ารักมากมาก555555😁</div>
+                </div>
+                 <div class="memory-slide">
+                    <img src="ตึกลูกเต๋า.jpg" alt="23 Aug 2025">
+                    <div class="date-caption">23 Aug 2025</div>
+                    <div class="caption">รูปนี้น่ารักมากเพราะว่าอ้วนยิ้มกว้างงงง🤩</div>
+                </div>
+                 <div class="memory-slide">
+                    <img src="ตลาดหลวงปู่ทวด.jpg" alt="23 Aug 2025">
+                    <div class="date-caption">23 Aug 2025</div>
+                    <div class="caption">ขอไวน์อีกสักขวด🤣🤣</div>
+                </div>
+                 <div class="memory-slide">
+                    <img src="หมูทะ.jpg" alt="29 Aug 2025">
+                    <div class="date-caption">29 Aug 2025</div>
+                    <div class="caption">น่ารักจังไอหมา า า า 🐶</div>
+                </div>
+                <div class="memory-slide">
+                    <img src="ทุกอย่าง.jpg" alt="Every day that passes, my heart always belongs to you.">
+                    <div class="date-caption">Every day that passes, my heart always belongs to you.</div>
+                    <div class="caption">ทุกวันที่ผ่านไป ใจของเรายังคงเป็นของเธอเสมอ</div>
+                </div>
+            </div>
+            <button class="prev" onclick="changeSlide(-1)">❮</button>
+            <button class="next" onclick="changeSlide(1)">❯</button>
+        </div>
+    </div>
+
+
+    <!-- Hidden Letter -->
+    <div id="hiddenLetter" class="hidden-letter">
+        <p>ถึงน้องมีมี่ของพี่อม❤️‍🔥❤️‍🔥❤️‍🔥</p>
+       สุขสันต์วันครบรอบ 1 ปีนะอ้วรรรรรร 🤩🥳🤭🤗🥰😍😘😋😜🤓😎🥸<br><br>
+
+            1 ปีแล้ว เร็วเนอะ เธอเป็นคนแรกเลยที่อยู่ถึง 1 ปี 5️⃣5️⃣5️⃣5️⃣5️⃣ ดีใจด้วยนร้🧚🏻‍♂️✨<br><br>
+
+            รู้ปะ วันนั้นที่เราเจอเธอครั้งแรกอะ แม่งแบบแว๊บเลยคือ คนอะไรหล่อจังไอบ้า โคตรขาวววววว🫨😱 แต่วันนี้เข้าใจละว่าเธอแม่งน่ารักจัด หน้าหวานชิบหาย เห้อคนอะไรน่ารักจัง😻😽 แต่นั่นแหละสุดท้ายรู้อะไรก็ไม่เท่ารู้ว่าเราหล่อกว่า😎🥰<br><br>
+
+            ขอบคุณนะที่อยู่ด้วยกันมาขนาดนี้ขอบคุณที่พยายามไม่เหวี่ยง ไม่หงุดหงิดใส่เรามาตลอด(ถึงบางครั้งก็ดูหงุดหงิดก็เถอะ😿) ที่เราพูดที่เราบ่นเพราะเป็นห่วงมาตลอดจริงๆ<br><br>
+            
+            เรายอมรับสารภาพว่ามันก็มีบ้างเวลาเราทะเลาะกันแล้วเราอยากเลิกมากๆ แต่ไอ้เหี้ย เห็นหน้าเธอแล้วแม่งอยากมีเธอต่อตลอด อยากมีเธอไปเรื่อยๆ มันอาจไม่ใช่ตลอดไปแต่ก็อยากรักษาไว้นานๆ โอ้ยทำไมต้องน่ารักวะ😠😡🤬<br><br>
+
+            แล้วก็ขอโทษนะที่ชอบนอย ชอบหงุดหงิดใส่💔(แต่เราไม่ผิด หยอกกก แต่ฉันก็ไม่ได้ผิดทุกเรื่อง🥰)<br><br>
+
+            ปล. ปีนี้อาจจะไม่ได้มีอะไรให้มากมาย แต่ทุกอย่างที่ให้ไปเราตั้งใจทุกอย่างนะ<br>
+            <strong>รักอ้วนจร้🤍🩷❤️🧡💛💚🩵💙💜</strong>
+        </div>
+<!-- Music autoplay -->
+<audio id="bgMusic" autoplay loop muted>
+    <source src="your-song.mp3" type="audio/mpeg">
+    เบราว์เซอร์ของคุณไม่รองรับการเล่นเพลง </div>
+</audio>
+
+<script>
+let currentSlide = 0;
+const slides = document.querySelectorAll('.memory-slide');
+const totalSlides = slides.length;
+
+function showSection(id) {
+    document.getElementById('memoryPopup').style.display = 'none';
+    document.getElementById('hiddenLetter').style.display = 'none';
+    document.getElementById(id).style.display = 'block';
+}
+
+function changeSlide(direction) {
+    currentSlide += direction;
+    if(currentSlide >= totalSlides) currentSlide = 0;
+    if(currentSlide < 0) currentSlide = totalSlides - 1;
+    document.getElementById('carouselInner').style.transform = `translateX(-${currentSlide*100}%)`;
+}
+
+// Try to unmute music after user interacts
+window.addEventListener('click', () => {
+    const music = document.getElementById('bgMusic');
+    music.muted = false;
+    music.play().catch(()=>{});
+}, { once: true });
+</script>
+</body>
+</html>

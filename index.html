@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>รักเรามั้ย</title>
+<link href="https://fonts.googleapis.com/css2?family=Itim&display=swap" rel="stylesheet">
+<style>
+  /* รักษาพื้นหลังและสีตัวอักษรตามที่ขอ */
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Itim', cursive;
+    background: radial-gradient(circle, #cdd9ff, #d9ffeb, #fff8d9, #ffd9d9, #fbd9ff);
+    color: #5d3a00; /* ข้อความของเรา ยังคงเป็นสีน้ำตาลอ่อน */
+  }
+
+  /* กรอบหลัก - ปรับให้พาสเทลน่ารัก */
+  .box {
+    position: relative;
+    width: min(92%, 420px);
+    background: linear-gradient(135deg, rgb(255, 255, 255) 0%, rgb(255, 255, 255) 50%, rgba(249,245,255,1) 100%);
+    border-radius: 22px;
+    padding: 36px 28px;
+    text-align: center;
+    box-shadow:
+      0 14px 30px rgba(93,58,0,0.06),   /* เงาหลักนุ่ม ๆ */
+      0 2px 6px rgba(255,105,180,0.06); /* เงาโทนชมพูอ่อน */
+    border: 1px solid rgba(255,182,193,0.45);
+    overflow: hidden;
+  }
+
+  h2, h1 {
+    margin: 18px 0;
+    font-size: 1.9rem;
+    line-height: 1.1;
+    color: inherit; /* รักษาสีข้อความตามที่ขอ */
+    text-shadow: 0 1px 0 rgba(255,255,255,0.6);
+  }
+
+  p {
+    margin: 8px 0 18px;
+    font-size: 1.05rem;
+    color: inherit;
+  }
+
+ /* ปุ่มรวม */
+.btn {
+  font-family: 'Itim', cursive;
+  font-size: 1.05rem;
+  padding: 10px 26px;
+  margin: 10px 8px;
+  border-radius: 14px;
+  border: none;
+  cursor: pointer;
+  transition: transform .18s ease;
+}
+
+/* hover ให้ยกเล็ก ๆ */
+.btn:hover { transform: translateY(-3px); }
+
+/* ปุ่ม ไม่รัก (no) - พาสเทลชมพูอ่อน */
+.no {
+  background: linear-gradient(180deg, #e4f6ff, #d9f3ff);
+  color: #5c89b8;  /* สีข้อความชมพูอ่อน */
+  border: 1px solid rgba(182, 225, 255, 0.35);
+}
+
+/* ปุ่ม รัก (yes) - พาสเทลม่วงอ่อน */
+.yes {
+  background: linear-gradient(180deg, #ffe4f3, #ffddf0);
+  color: #c35d7a;  /* สีข้อความม่วงนุ่ม */
+  border: 1px solid rgba(255, 160, 211, 0.45);
+}
+  /* celebration / nextStep ใช้สไตล์คล้าย .box แต่เน้นขอบและเงา */
+  .celebration, .nextStep {
+    display: none;
+    width: min(92%,420px);
+    padding: 28px;
+    border-radius: 18px;
+    background: linear-gradient(180deg,#ffffff,#ffffff);
+    box-shadow: 0 12px 26px rgba(93,58,0,0.06);
+    border: 1px solid rgba(255,205,220,0.4);
+    text-align: center;
+  }
+
+  .celebration h1 { margin: 6px 0 10px; font-size: 2rem; }
+  .nextStep h2 { margin-bottom: 14px; }
+
+  /* แอนนิเมชันหัวใจพุ่งขึ้น */
+  @keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* responsive ปรับขนาดบนมือถือ */
+  @media (max-width: 420px) {
+    .box { padding: 28px 18px; border-radius: 18px; }
+    h2,h1 { font-size: 1.5rem; }
+    .btn { padding: 9px 18px; font-size: 1rem; margin: 8px 6px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- หน้าแรก (popup) -->
+  <div class="box popup" id="popupBox">
+    <h2 id="msg">อ้วนรักเรามั้ยยยยยย</h2>
+    <button class="btn no" id="noBtn">ไม่รัก</button>
+    <button class="btn yes" id="yesBtn">รักกกก</button>
+  </div>
+
+  <!-- celebration -->
+  <div class="celebration" id="celebration">
+    <h1>เย่~~</h1>
+    <p>ว่าละว่าอ้วนต้องรักเรา🥰</p>
+  </div>
+
+  <!-- next step -->
+  <div class="nextStep" id="nextStep">
+    <h2>พร้อมไปต่ออ๊ะยางงงงง😁</h2>
+    <button class="btn yes" id="readyBtn">พร้อมมม(เราบังคับ)</button>
+  </div>
+
+<script>
+  const noBtn = document.getElementById('noBtn');
+  const yesBtn = document.getElementById('yesBtn');
+  const msg   = document.getElementById('msg');
+  const popup = document.getElementById('popupBox');
+  const cele  = document.getElementById('celebration');
+  const nextStep = document.getElementById('nextStep');
+  const readyBtn = document.getElementById('readyBtn');
+
+  let count = 0;
+  const msgs = ['กดผิดเปล่า🤔','กดอีกที ี ี😢','ไม่รักเราจริงหยอ🥺','รักเราเถอะะะ😭','แงแงแงแงแงแงแง💔'];
+
+  noBtn.addEventListener('click', () => {
+    msg.textContent = msgs[count] || msg.textContent;
+    count++;
+    // ให้ปุ่ม yes โดดเด่นขึ้นเรื่อย ๆ
+    yesBtn.style.transform = `scale(${1 + count * 0.18})`;
+  });
+
+  yesBtn.addEventListener('click', () => {
+    // ซ่อน popup ขึ้น celebration
+    popup.style.display = 'none';
+    cele.style.display = 'block';
+
+    // สร้างหัวใจลอยขึ้นหลาย ๆ อัน
+    for (let i = 0; i < 18; i++) {
+      setTimeout(() => {
+        const h = document.createElement('div');
+        h.textContent = ['💖','💕','💗','🩷'][Math.floor(Math.random()*4)];
+        Object.assign(h.style, {
+          position: 'fixed',
+          left: Math.random() * window.innerWidth + 'px',
+          top: window.innerHeight + 'px',
+          fontSize: (14 + Math.random()*28) + 'px',
+          pointerEvents: 'none',
+          zIndex: 9999,
+          animation: 'floatUp 3s ease-out forwards'
+        });
+        document.body.appendChild(h);
+        setTimeout(()=> h.remove(), 3200);
+      }, i * 140);
+    }
+
+    // หลัง 2.4 วินาที ให้ขึ้น nextStep แทน celebration
+    setTimeout(() => {
+      cele.style.display = 'none';
+      nextStep.style.display = 'block';
+    }, 4000);
+  });
+
+  readyBtn.addEventListener('click', () => {
+    // เปลี่ยนลิงก์ที่อยากไปได้ที่นี่
+    window.location.href = "password.html";
+  });
+</script>
+</body>
+</html>
